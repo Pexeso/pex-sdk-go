@@ -133,6 +133,7 @@ func (x *fingerprinter) newFingerprint(input []byte, isFile bool, typ Fingerprin
 	if ft == nil {
 		panic("out of memory")
 	}
+	defer C.Pex_Buffer_Delete(&ft)
 
 	if isFile {
 		cFile := C.CString(string(input))
@@ -154,7 +155,6 @@ func (x *fingerprinter) newFingerprint(input []byte, isFile bool, typ Fingerprin
 	}
 
 	if err := statusToError(status); err != nil {
-		C.Pex_Buffer_Delete(&ft)
 		return nil, err
 	}
 
